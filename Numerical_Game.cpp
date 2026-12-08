@@ -6,6 +6,10 @@
 
 
 
+
+
+// ===================== NumericalBoard =====================
+
 NumericalBoard::NumericalBoard() : bgf::Board<int>(3, 3, 0) {}
 
 bool NumericalBoard::line_is_15(int a, int b, int c) const {
