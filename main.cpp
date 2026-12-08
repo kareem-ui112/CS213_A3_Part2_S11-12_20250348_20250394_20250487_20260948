@@ -3,6 +3,7 @@
 #include <iostream>
 #include "Memory_Game.h"
 #include <limits>
+#include "Numerical_Game.h"
 
 
 void play_xo() {
@@ -21,6 +22,15 @@ void play_xo_memory() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_XO_Numerical()
+{
+    auto ui = std::make_shared<NumericalUI>();
+    auto players = ui->setup_players();
+    auto board = std::make_shared<NumericalBoard>();
+    bgf::GameEngine<int> engine(board, players, ui);
+    engine.run();
+  
+}
 
 int main() {
     while (true) {
@@ -29,6 +39,7 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "2. Memory X-O (3x3)\n"
+            << "3. Numerical X-O (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -48,6 +59,9 @@ int main() {
         case 2:
             play_xo_memory();
             break;
+        case 3:
+            play_XO_Numerical();
+            break;    
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
